@@ -29,7 +29,7 @@ async function invoke<T = unknown>(
   });
 }
 
-/** Identixia Face LX 1.3.0 — same surface as Flutter / React Native / Capacitor. */
+/** Identixia Face SDK 1.3.0 — same surface as Flutter / React Native / Capacitor. */
 export const IdentixiaFaceSdk = {
   initialize: (licenseKey = '', threadCount = 0) =>
     invoke('initialize', { licenseKey, threadCount }),

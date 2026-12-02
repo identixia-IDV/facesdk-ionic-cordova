@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.3" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.4" xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android">
   <name>IdentixiaFaceSdk</name>
-  <description>Identixia Face LX 1.3.0-beta.3 thin Cordova bindings (Maven + SPM natives)</description>
+  <description>Identixia Face SDK 1.3.0-beta.4 thin Cordova bindings (Maven + SPM natives)</description>
   <license>Proprietary</license>
   <author email="contact@identixia.com" href="https://identixia.com">Identixia</author>
   <js-module src="www/plugin.js" name="IdentixiaFaceSdk">
@@ -33,7 +33,7 @@
     </config-file>
     <config-file parent="/*" target="*-Info.plist">
       <key>NSCameraUsageDescription</key>
-      <string>Face LX runs face detection, liveness and recognition on camera frames on this device.</string>
+      <string>Face SDK runs face detection, liveness and recognition on camera frames on this device.</string>
     </config-file>
     <hook type="after_platform_add" src="hooks/add_facesdk_ios_spm.js" />
     <hook type="before_build" src="hooks/add_facesdk_ios_spm.js" />

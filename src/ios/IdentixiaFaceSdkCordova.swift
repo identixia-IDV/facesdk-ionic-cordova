@@ -1,6 +1,6 @@
 import Foundation
 
-/// Cordova plugin entry — dispatches to the shared Face LX engine host.
+/// Cordova plugin entry — dispatches to the shared Face SDK engine host.
 @objc(IdentixiaFaceSdkCordova)
 public class IdentixiaFaceSdkCordova: CDVPlugin {
   private let engine = IdentixiaFaceSdkEngine()

@@ -1,4 +1,4 @@
-/** Face LX 1.3.0 — shared TypeScript types for Capacitor and Cordova. */
+/** Face SDK 1.3.0 — shared TypeScript types for Capacitor and Cordova. */
 
 export type ImageInput = string;
 
