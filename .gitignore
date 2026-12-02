@@ -1,0 +1,22 @@
+node_modules
+.DS_Store
+bin
+obj
+
+# Keep published Face LX iOS natives in the tag
+!ios/Frameworks/
+!ios/Vendor/
+
+node_modules/
+dist/
+lib/
+!facesdk-flutter/lib/
+.dart_tool/
+build/
+.gradle/
+local.properties
+**/local.properties
+*.iml
+.idea/
+Pods/
+DerivedData/

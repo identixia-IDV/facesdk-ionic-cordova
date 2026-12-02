@@ -1,0 +1,32 @@
+{
+  "name": "identixia-facesdk-cordova",
+  "version": "1.3.0-beta.2",
+  "description": "Identixia Face LX 1.3.0-beta.2 for Ionic Cordova (Android + iOS)",
+  "main": "www/plugin.js",
+  "types": "dist/esm/index.d.ts",
+  "cordova": {
+    "id": "identixia-facesdk-cordova",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "keywords": [
+    "cordova",
+    "ionic",
+    "face-sdk",
+    "liveness",
+    "ecosystem:cordova"
+  ],
+  "author": "Identixia <contact@identixia.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "build": "npm run clean && tsc && node scripts/bundle-cordova.cjs",
+    "clean": "rimraf ./dist ./www/plugin.js"
+  },
+  "devDependencies": {
+    "typescript": "~5.4.5",
+    "esbuild": "^0.24.0",
+    "rimraf": "^5.0.5"
+  }
+}

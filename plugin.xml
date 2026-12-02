@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.2" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+  <name>IdentixiaFaceSdk</name>
+  <description>Identixia Face LX 1.3.0-beta.2 for Cordova (published facesdk-android + facesdk-ios)</description>
+  <license>Proprietary</license>
+  <author email="contact@identixia.com" href="https://identixia.com">Identixia</author>
+  <js-module src="www/plugin.js" name="IdentixiaFaceSdk">
+    <clobbers target="IdentixiaFaceSdk" />
+  </js-module>
+
+  <platform name="android">
+    <config-file parent="/*" target="res/xml/config.xml">
+      <feature name="IdentixiaFaceSdk">
+        <param name="android-package" value="com.identixia.facesdk.cordova.IdentixiaFaceSdkCordova"/>
+      </feature>
+    </config-file>
+    <config-file parent="/manifest" target="AndroidManifest.xml">
+      <uses-permission android:name="android.permission.CAMERA" />
+    </config-file>
+    <source-file src="src/android/IdentixiaFaceSdkCordova.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk/cordova"/>
+    <source-file src="src/android/com/identixia/facesdk/FaceEngineHost.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
+    <source-file src="src/android/com/identixia/facesdk/EngineJson.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
+    <source-file src="src/android/com/identixia/facesdk/ImageLoader.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
+    <framework src="src/android/build-extras.gradle" custom="true" type="gradleReference" />
+  </platform>
+
+  <platform name="ios">
+    <config-file parent="/*" target="config.xml">
+      <feature name="IdentixiaFaceSdk">
+        <param name="ios-package" value="IdentixiaFaceSdkCordova"/>
+      </feature>
+    </config-file>
+    <config-file parent="/*" target="*-Info.plist">
+      <key>NSCameraUsageDescription</key>
+      <string>Face LX runs face detection, liveness and recognition on camera frames on this device.</string>
+    </config-file>
+    <hook type="before_plugin_install" src="hooks/fetch_facesdk_ios.js" />
+    <hook type="before_prepare" src="hooks/fetch_facesdk_ios.js" />
+    <source-file src="src/ios/IdentixiaFaceSdkCordova.swift" />
+    <source-file src="ios/IdentixiaFaceSdkEngine.swift" />
+    <source-file src="ios/EngineBridge.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/ActiveLiveness.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/ActiveLivenessSession.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/CallReport.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceDetector.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceGallery.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceIdvCheck.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceImageOps.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceOvalGuide.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceRecognizer.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceSdkBuild.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceSdkTypes.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/FaceTrackingSession.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/IdentixiaFaceSdk.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/ImageQualityEvaluator.swift" />
+    <source-file src="ios/Vendor/IdentixiaFaceEngine/PassiveLivenessEvaluator.swift" />
+    <framework src="ios/Frameworks/facefullsdk.xcframework" embed="true" custom="true" />
+    <framework src="ios/Frameworks/IxCoreFaceSDK.xcframework" embed="true" custom="true" />
+    <framework src="ios/Frameworks/IxPadPlugin.xcframework" embed="true" custom="true" />
+    <framework src="ios/Frameworks/FaceDetect.xcframework" embed="true" custom="true" />
+  </platform>
+</plugin>
