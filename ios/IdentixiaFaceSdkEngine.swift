@@ -1,4 +1,5 @@
 import Foundation
+import IdentixiaFaceEngine
 import UIKit
 
 /// Flutter channel `IdentixiaFaceSdk` → Face LX 1.3.0 (`IdentixiaFaceEngine`).

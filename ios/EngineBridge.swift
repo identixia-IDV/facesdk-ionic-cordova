@@ -1,4 +1,5 @@
 import Foundation
+import IdentixiaFaceEngine
 
 enum EngineBridge {
   static func status() -> [String: Any] {
