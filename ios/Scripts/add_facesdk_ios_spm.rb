@@ -7,7 +7,7 @@ proj_path = Dir[File.join(ios_dir, '*.xcodeproj')].first
 abort('No .xcodeproj under platforms/ios') unless proj_path
 
 PACKAGE_URL = 'https://github.com/identixia-IDV/facesdk-ios.git'
-PACKAGE_VERSION = '1.3.0'
+PACKAGE_VERSION = '1.3.2'
 # The engine plus the ready-made UI flows the plugin presents (FaceFlowPresenter).
 PRODUCT_NAMES = %w[IdentixiaFaceEngine IdentixiaFaceUI].freeze
 
@@ -21,7 +21,7 @@ end
 unless pkg
   pkg = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
   pkg.repositoryURL = PACKAGE_URL
-  pkg.requirement = { 'kind' => 'exactVersion', 'version' => PACKAGE_VERSION }
+  pkg.requirement = { 'kind' => 'upToNextMajorVersion', 'minimumVersion' => PACKAGE_VERSION }
   root.package_references << pkg
 end
 

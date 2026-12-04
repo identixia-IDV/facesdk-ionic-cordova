@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Attempts to add facesdk-ios SPM (IdentixiaFaceEngine + IdentixiaFaceUI @ 1.3.0) to the Cordova iOS app.
+ * Attempts to add facesdk-ios SPM (IdentixiaFaceEngine + IdentixiaFaceUI @ 1.3.2) to the Cordova iOS app.
  * Requires: gem install xcodeproj (macOS + Xcode). On failure, follow README manual steps.
  */
 const { spawnSync } = require('child_process');
@@ -22,7 +22,7 @@ module.exports = function (context) {
   if (r.status !== 0) {
     console.warn(
       '[identixia-facesdk-cordova] SPM auto-setup skipped or failed. ' +
-        'Add https://github.com/identixia-IDV/facesdk-ios.git @ 1.3.0 (IdentixiaFaceEngine + IdentixiaFaceUI) in Xcode.',
+        'Add https://github.com/identixia-IDV/facesdk-ios.git @ 1.3.2 (IdentixiaFaceEngine + IdentixiaFaceUI) in Xcode.',
     );
   }
 };
