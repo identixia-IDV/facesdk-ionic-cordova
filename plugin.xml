@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.4" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.7" xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android">
   <name>IdentixiaFaceSdk</name>
-  <description>Identixia Face SDK 1.3.0-beta.4 thin Cordova bindings (Maven + SPM natives)</description>
+  <description>Identixia Face SDK 1.3.0-beta.7 thin Cordova bindings (Maven + SPM natives)</description>
   <license>Proprietary</license>
   <author email="contact@identixia.com" href="https://identixia.com">Identixia</author>
   <js-module src="www/plugin.js" name="IdentixiaFaceSdk">

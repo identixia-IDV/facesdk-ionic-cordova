@@ -8,7 +8,8 @@ abort('No .xcodeproj under platforms/ios') unless proj_path
 
 PACKAGE_URL = 'https://github.com/identixia-IDV/facesdk-ios.git'
 PACKAGE_VERSION = '1.3.0'
-PRODUCT_NAME = 'IdentixiaFaceEngine'
+# The engine plus the ready-made UI flows the plugin presents (FaceFlowPresenter).
+PRODUCT_NAMES = %w[IdentixiaFaceEngine IdentixiaFaceUI].freeze
 
 project = Xcodeproj::Project.open(proj_path)
 root = project.root_object
@@ -30,16 +31,17 @@ unless app
   exit 0
 end
 
-linked = app.package_product_dependencies.find do |dep|
-  dep.respond_to?(:product_name) && dep.product_name == PRODUCT_NAME
-end
+PRODUCT_NAMES.each do |product_name|
+  linked = app.package_product_dependencies.find do |dep|
+    dep.respond_to?(:product_name) && dep.product_name == product_name
+  end
+  next if linked
 
-unless linked
   dep = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
-  dep.product_name = PRODUCT_NAME
+  dep.product_name = product_name
   dep.package = pkg
   app.package_product_dependencies << dep
 end
 
 project.save
-puts "[identixia-facesdk-cordova] Linked SPM #{PRODUCT_NAME} @ #{PACKAGE_VERSION}"
+puts "[identixia-facesdk-cordova] Linked SPM #{PRODUCT_NAMES.join(', ')} @ #{PACKAGE_VERSION}"
