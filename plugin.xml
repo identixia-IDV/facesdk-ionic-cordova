@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.8" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+<plugin id="identixia-facesdk-cordova" version="1.3.0-beta.9" xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android">
   <name>IdentixiaFaceSdk</name>
-  <description>Identixia Face SDK 1.3.0-beta.8 thin Cordova bindings (Maven + SPM natives)</description>
+  <description>Identixia Face SDK 1.3.0-beta.9 thin Cordova bindings (Maven + SPM natives)</description>
   <license>Proprietary</license>
   <author email="contact@identixia.com" href="https://identixia.com">Identixia</author>
   <js-module src="www/plugin.js" name="IdentixiaFaceSdk">
@@ -22,6 +22,10 @@
     <source-file src="src/android/com/identixia/facesdk/FaceEngineHost.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
     <source-file src="src/android/com/identixia/facesdk/EngineJson.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
     <source-file src="src/android/com/identixia/facesdk/ImageLoader.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk"/>
+    <source-file src="src/android/com/identixia/facesdk/ui/flows/FaceFlowActivity.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk/ui/flows"/>
+    <source-file src="src/android/com/identixia/facesdk/ui/flows/FaceFlowJson.kt" target-dir="app/src/main/kotlin/com/identixia/facesdk/ui/flows"/>
+    <resource-file src="src/android/res/values/identixia_faceflow_themes.xml" target="res/values/identixia_faceflow_themes.xml"/>
+    <resource-file src="src/android/res/values-night/identixia_faceflow_themes.xml" target="res/values-night/identixia_faceflow_themes.xml"/>
     <framework src="src/android/build-extras.gradle" custom="true" type="gradleReference" />
   </platform>
 
